@@ -7,7 +7,7 @@ This file is the quickest technical handoff for engineers or AI assistants worki
 - Handle: `kos_cookie_consent`
 - Namespace root: `Concrete\Package\KosCookieConsent`
 - Main controller: `controller.php`
-- Current package version: `0.3.0` (adds Google Consent Mode V2)
+- Current package version: `0.3.1` (adds Google Consent Mode V2)
 - Target runtime: concrete5 `8.5.7` / PHP `7.4` (`appVersionRequired` = `8.5.0`; keep code free of PHP 8-only syntax)
 
 ## Key Paths
@@ -306,6 +306,7 @@ If frontend styling changes in the theme, keep package markup stable where possi
 
 - Run package upgrade after deploying package changes
 - Clear Concrete cache after upgrade
+- Upgrading from a version before the `V2` table names copies `_KosCookie`, `_KosCookieContent`, `_KosIP`, `_KosLog` into the `*V2` tables (only when the new table is empty; old tables are kept).
 - `controller.php::ensureConsentLogTables()` handles `consent_id`, `consent_version`, and log-table upgrades
 - `controller.php::ensurePopupCopyTable()` handles popup-copy columns such as `decline_label` and `settings_label`
 - `controller.php::ensureManagedCookieCleanupColumns()` handles category-level cookie cleanup fields

@@ -205,9 +205,10 @@ The `state` response is sent with `no-store` headers to reduce cache-related con
 
 ## Upgrade Notes
 
-- Current package version: `0.3.0`
+- Current package version: `0.3.1`
 - Run package upgrade after deploying package code changes.
 - Clear Concrete CMS cache after upgrade.
+- Upgrading from a version before the `V2` table names copies `_KosCookie`, `_KosCookieContent`, `_KosIP`, `_KosLog` into the `*V2` tables (only when the new table is empty; old tables are kept).
 - Existing legacy IP-based rows can be adopted into the new `consent_id` model on first fresh lookup, but new saves should always use `consent_id`.
 
 ## Developer Notes
