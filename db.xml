@@ -4,7 +4,7 @@
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:schemaLocation="http://www.concrete5.org/doctrine-xml/0.5 http://concrete5.github.io/doctrine-xml/doctrine-xml-0.5.xsd">
 
-  <table name="_KosCookie">
+  <table name="_KosCookieV2">
     <field name="id" type="integer" size="10">
       <unsigned/>
       <autoincrement/>
@@ -56,7 +56,7 @@
     </index>
   </table>
 
-  <table name="_KosCookieContent">
+  <table name="_KosCookieContentV2">
     <field name="id" type="integer" size="10">
       <unsigned/>
       <autoincrement/>
@@ -135,7 +135,7 @@
     <field name="updated" type="datetime"/>
   </table>
 
-  <table name="_KosIP">
+  <table name="_KosIPV2">
     <field name="id" type="integer" size="10">
       <unsigned/>
       <autoincrement/>
@@ -152,7 +152,7 @@
     </index>
   </table>
 
-  <table name="_KosLog">
+  <table name="_KosLogV2">
     <field name="id" type="integer" size="10">
       <unsigned/>
       <autoincrement/>

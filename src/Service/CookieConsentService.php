@@ -12,12 +12,12 @@ use Doctrine\DBAL\Connection;
 
 class CookieConsentService
 {
-    const TABLE_COOKIE = '_KosCookie';
-    const TABLE_CONTENT = '_KosCookieContent';
+    const TABLE_COOKIE = '_KosCookieV2';
+    const TABLE_CONTENT = '_KosCookieContentV2';
     const TABLE_POPUP_COPY = '_KosCookiePopupCopy';
     const TABLE_SETTING = '_KosCookieConsentSetting';
-    const TABLE_IP = '_KosIP';
-    const TABLE_LOG = '_KosLog';
+    const TABLE_IP = '_KosIPV2';
+    const TABLE_LOG = '_KosLogV2';
     const CONSENT_ID_COOKIE_NAME = 'kos_cookie_consent_id';
     const CONSENT_MARKER_COOKIE_NAME = 'consent';
     const CONSENT_VERSION_COOKIE_NAME = 'consent_version';

@@ -95,8 +95,8 @@ Current frontend routes:
    - `ip`
    - `site_id`
    - selected cookie IDs
-3. `CookieConsentService::insertLog()` inserts a new identity row into `_KosIP`.
-4. It inserts one `_KosLog` row per selected cookie ID.
+3. `CookieConsentService::insertLog()` inserts a new identity row into `_KosIPV2`.
+4. It inserts one `_KosLogV2` row per selected cookie ID.
 5. If nothing optional is selected, it stores a sentinel `cid = 0` row so "all off" still counts as saved consent.
 6. Response sets:
    - `kos_cookie_consent_id`
@@ -171,7 +171,7 @@ Constraints:
 
 ## Database Model
 
-### `_KosCookie`
+### `_KosCookieV2`
 
 Stores cookie categories and tracking snippets:
 
@@ -181,11 +181,11 @@ Stores cookie categories and tracking snippets:
 - managed cookie cleanup rules (`managed_cookie_names`, `managed_cookie_domain`, `managed_cookie_path`)
 - `sort_order`
 
-### `_KosCookieContent`
+### `_KosCookieContentV2`
 
 Stores translated cookie names and descriptions keyed by section language.
 
-### `_KosIP`
+### `_KosIPV2`
 
 Legacy table name, current meaning is "consent identity log".
 
@@ -201,7 +201,7 @@ Meaning:
 - `consent_id` is the active identity key
 - `IP` is audit-only
 
-### `_KosLog`
+### `_KosLogV2`
 
 Stores consented cookie IDs per save event.
 
@@ -215,7 +215,7 @@ Relevant columns:
 
 Important:
 
-- A single save can create multiple `_KosLog` rows
+- A single save can create multiple `_KosLogV2` rows
 - A `cid = 0` row represents a saved state with no optional consents selected
 
 ### `_KosCookiePopupCopy`
