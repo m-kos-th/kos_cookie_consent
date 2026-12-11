@@ -84,7 +84,7 @@ class Controller extends Package
     {
         $db = $this->app['database/connection'];
 
-        $db->executeQuery("CREATE TABLE IF NOT EXISTS _KosIP (
+        $db->executeQuery("CREATE TABLE IF NOT EXISTS _KosIPV2 (
             id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
             consent_id VARCHAR(64) NULL,
             IP VARCHAR(45) NULL,
@@ -93,7 +93,7 @@ class Controller extends Package
             INDEX idx_ip (IP)
         )");
 
-        $db->executeQuery("CREATE TABLE IF NOT EXISTS _KosLog (
+        $db->executeQuery("CREATE TABLE IF NOT EXISTS _KosLogV2 (
             id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
             pid INT UNSIGNED NOT NULL,
             cid INT UNSIGNED NOT NULL,
@@ -107,18 +107,18 @@ class Controller extends Package
         )");
 
         foreach ([
-            'ALTER TABLE _KosIP ADD consent_id VARCHAR(64) NULL',
-            'ALTER TABLE _KosIP MODIFY IP VARCHAR(45) NULL',
-            'ALTER TABLE _KosIP ADD created DATETIME NULL',
-            'ALTER TABLE _KosLog ADD site_id INT UNSIGNED NOT NULL DEFAULT 0',
-            'ALTER TABLE _KosLog ADD consent_version VARCHAR(64) NULL',
-            'ALTER TABLE _KosLog ADD created DATETIME NULL',
-            'CREATE INDEX idx_consent_id ON _KosIP (consent_id)',
-            'CREATE INDEX idx_ip ON _KosIP (IP)',
-            'CREATE INDEX idx_pid ON _KosLog (pid)',
-            'CREATE INDEX idx_cid ON _KosLog (cid)',
-            'CREATE INDEX idx_site_id ON _KosLog (site_id)',
-            'CREATE INDEX idx_consent_version ON _KosLog (consent_version)',
+            'ALTER TABLE _KosIPV2 ADD consent_id VARCHAR(64) NULL',
+            'ALTER TABLE _KosIPV2 MODIFY IP VARCHAR(45) NULL',
+            'ALTER TABLE _KosIPV2 ADD created DATETIME NULL',
+            'ALTER TABLE _KosLogV2 ADD site_id INT UNSIGNED NOT NULL DEFAULT 0',
+            'ALTER TABLE _KosLogV2 ADD consent_version VARCHAR(64) NULL',
+            'ALTER TABLE _KosLogV2 ADD created DATETIME NULL',
+            'CREATE INDEX idx_consent_id ON _KosIPV2 (consent_id)',
+            'CREATE INDEX idx_ip ON _KosIPV2 (IP)',
+            'CREATE INDEX idx_pid ON _KosLogV2 (pid)',
+            'CREATE INDEX idx_cid ON _KosLogV2 (cid)',
+            'CREATE INDEX idx_site_id ON _KosLogV2 (site_id)',
+            'CREATE INDEX idx_consent_version ON _KosLogV2 (consent_version)',
         ] as $sql) {
             try {
                 $db->executeQuery($sql);
@@ -171,13 +171,13 @@ class Controller extends Package
     protected function ensureCookieSortColumn()
     {
         try {
-            $this->app['database/connection']->executeQuery('ALTER TABLE _KosCookie ADD sort_order INT NOT NULL DEFAULT 0');
+            $this->app['database/connection']->executeQuery('ALTER TABLE _KosCookieV2 ADD sort_order INT NOT NULL DEFAULT 0');
         } catch (\Throwable $e) {
             // Column may already exist.
         }
 
         try {
-            $this->app['database/connection']->executeQuery('CREATE INDEX idx_sort_order ON _KosCookie (sort_order)');
+            $this->app['database/connection']->executeQuery('CREATE INDEX idx_sort_order ON _KosCookieV2 (sort_order)');
         } catch (\Throwable $e) {
             // Index may already exist.
         }
@@ -222,9 +222,9 @@ class Controller extends Package
         $db = $this->app['database/connection'];
 
         foreach ([
-            'ALTER TABLE _KosCookie ADD managed_cookie_names TEXT NULL',
-            'ALTER TABLE _KosCookie ADD managed_cookie_domain VARCHAR(255) NULL',
-            "ALTER TABLE _KosCookie ADD managed_cookie_path VARCHAR(255) NULL DEFAULT '/'",
+            'ALTER TABLE _KosCookieV2 ADD managed_cookie_names TEXT NULL',
+            'ALTER TABLE _KosCookieV2 ADD managed_cookie_domain VARCHAR(255) NULL',
+            "ALTER TABLE _KosCookieV2 ADD managed_cookie_path VARCHAR(255) NULL DEFAULT '/'",
         ] as $sql) {
             try {
                 $db->executeQuery($sql);

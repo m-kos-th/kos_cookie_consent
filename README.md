@@ -102,17 +102,17 @@ Important limitations:
 
 Core tables:
 
-- `_KosCookie`: cookie categories and tracking snippets
-- `_KosCookieContent`: translated cookie names and descriptions
-- `_KosIP`: legacy table name, now used for consent identity rows
-- `_KosLog`: consent log rows
+- `_KosCookieV2`: cookie categories and tracking snippets
+- `_KosCookieContentV2`: translated cookie names and descriptions
+- `_KosIPV2`: legacy table name, now used for consent identity rows
+- `_KosLogV2`: consent log rows
 - `_KosCookiePopupCopy`: multilingual popup copy per site/language
 
 Important details:
 
-- `_KosIP.consent_id` stores the browser-level consent identity.
-- `_KosIP.IP` stores visitor IP for audit/history only.
-- `_KosLog` stores one row per selected cookie ID.
+- `_KosIPV2.consent_id` stores the browser-level consent identity.
+- `_KosIPV2.IP` stores visitor IP for audit/history only.
+- `_KosLogV2` stores one row per selected cookie ID.
 - If a visitor saves with no optional cookie selected, the package stores a sentinel `cid = 0` row so `Reject All` and all-off preferences still count as saved consent.
 
 ## Dashboard Pages
