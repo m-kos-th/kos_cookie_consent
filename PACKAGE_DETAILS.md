@@ -99,5 +99,6 @@
 
 ## สถานะปัจจุบัน
 
-- package version ปัจจุบัน: `0.2.9`
+- package version ปัจจุบัน: `0.2.10`
 - โครงปัจจุบันพร้อมให้ทีมต่อยอดทั้งด้าน UI, compliance flow, export และ dashboard management
+- เมื่อ upgrade จากเวอร์ชันที่ยังใช้ชื่อตารางเดิม ระบบจะคัดลอกข้อมูลจาก `_KosCookie`, `_KosCookieContent`, `_KosIP`, `_KosLog` ไปยังตาราง `*V2` ให้อัตโนมัติ (เฉพาะเมื่อตารางใหม่ยังว่าง และไม่ลบตารางเดิม)

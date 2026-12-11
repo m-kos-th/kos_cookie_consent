@@ -17,8 +17,8 @@ defined('C5_EXECUTE') or die('Access Denied.');
 class Controller extends Package
 {
     protected $pkgHandle = 'kos_cookie_consent';
-    protected $appVersionRequired = '9.0.0';
-    protected $pkgVersion = '0.2.9';
+    protected $appVersionRequired = '8.5.0';
+    protected $pkgVersion = '0.2.10';
     protected $pkgAutoloaderRegistries = [
         'src' => '\Concrete\Package\KosCookieConsent\Src',
     ];
@@ -68,6 +68,7 @@ class Controller extends Package
     {
         parent::upgrade();
         $this->installOrUpgrade($this);
+        $this->migrateLegacyTables();
     }
 
     protected function installOrUpgrade($pkg)
@@ -78,6 +79,60 @@ class Controller extends Package
         $this->ensureManagedCookieCleanupColumns();
         $this->ensureConsentCookieSettingsTable();
         $this->installSinglePages($pkg);
+    }
+
+    /**
+     * Copy rows from the pre-V2 table names (_KosCookie, _KosCookieContent, _KosIP, _KosLog)
+     * into the *V2 tables when an existing install is upgraded.
+     * Runs only on upgrade and only while the V2 table is still empty; the old tables are kept as a backup.
+     */
+    protected function migrateLegacyTables()
+    {
+        $db = $this->app['database/connection'];
+
+        foreach ([
+            '_KosCookie' => '_KosCookieV2',
+            '_KosCookieContent' => '_KosCookieContentV2',
+            '_KosIP' => '_KosIPV2',
+            '_KosLog' => '_KosLogV2',
+        ] as $oldTable => $newTable) {
+            try {
+                $oldColumns = $this->getTableColumns($oldTable);
+                $newColumns = $this->getTableColumns($newTable);
+                if (empty($oldColumns) || empty($newColumns)) {
+                    continue;
+                }
+
+                if ($db->fetchAll('SELECT 1 FROM `' . $newTable . '` LIMIT 1')) {
+                    continue;
+                }
+
+                $columns = array_values(array_intersect($newColumns, $oldColumns));
+                if (!in_array('id', $columns, true)) {
+                    continue;
+                }
+
+                $columnList = implode(', ', array_map(function ($column) {
+                    return '`' . $column . '`';
+                }, $columns));
+
+                $db->executeQuery('INSERT INTO `' . $newTable . '` (' . $columnList . ') SELECT ' . $columnList . ' FROM `' . $oldTable . '`');
+            } catch (\Throwable $e) {
+                // Leave both tables untouched; data can still be copied manually.
+            }
+        }
+    }
+
+    protected function getTableColumns($table)
+    {
+        $rows = $this->app['database/connection']->fetchAll(
+            'SELECT COLUMN_NAME AS column_name FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?',
+            [$table]
+        );
+
+        return array_map(function ($row) {
+            return $row['column_name'];
+        }, $rows);
     }
 
     protected function ensureConsentLogTables()
